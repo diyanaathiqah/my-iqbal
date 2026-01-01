@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Special for You ❤️</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Times New Roman', serif; /* Classic, romantic font */
+      overflow-x: hidden;
+      background: linear-gradient(to bottom, #ffe6f2, #ffccf0);
+      color: #800000;
+      text-align: center;
+    }
+
+    /* Splash page */
+    #splash {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at top, #ffe6f2, #ffb3d9);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      overflow: hidden;
+    }
+
+    /* Sparkles / hearts */
+    .sparkle {
+      position: absolute;
+      font-size: 12px;
+      color: #ff6699;
+      opacity: 0.8;
+      animation: floatSparkle 5s linear infinite;
+    }
+
+    @keyframes floatSparkle {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-600px) rotate(360deg); opacity: 0; }
+    }
+
+    #splash h1 {
+      font-family: 'Times New Roman', serif;
+      font-size: 60px;
+      color: #b30059;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px #ffd6e6;
+      animation: bounceText 2s ease-in-out infinite;
+    }
+
+    @keyframes bounceText {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    #splash img {
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      margin-bottom: 30px;
+      object-fit: cover;
+      box-shadow: 0 0 40px rgba(255,102,179,0.6);
+      border: 5px solid #fff;
+      animation: floatImage 3s ease-in-out infinite;
+      position: relative;
+    }
+
+    @keyframes floatImage {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    #splash .btn {
+      background-color: #ff99cc;
+      color: #fff;
+      padding: 18px 40px;
+      font-size: 26px;
+      border-radius: 30px;
+      border: 2px solid #fff;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(255,102,179,0.4);
+      transition: 0.3s;
+      margin: 10px;
+      animation: bounceBtn 2s infinite;
+    }
+
+    #splash .btn:hover {
+      background-color: #ffb3d9;
+    }
+
+    @keyframes bounceBtn {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .hidden { display: none; }
+
+    /* Main content */
+    header { padding: 100px 20px 50px; }
+    header h1 { font-size: 50px; color: #ff3366; margin-bottom: 20px; text-shadow: 2px 2px #ffb3b3; }
+    header .heart { font-size: 60px; animation: beat 1s infinite; display: inline-block; margin-left: 10px; }
+    @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.4); } }
+
+    .poem-section { max-width: 800px; margin: 50px auto; background: rgba(255,255,255,0.9); padding: 40px; border-radius: 25px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+    .poem-section p { font-size: 20px; line-height: 1.8; white-space: pre-line; }
+
+    /* Floating hearts */
+    .floating-heart { position: fixed; font-size: 25px; animation: float 6s linear infinite; z-index: 999; }
+    @keyframes float { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 50% { opacity: 0.7; } 100% { transform: translateY(-800px) rotate(360deg); opacity: 0; } }
+
+    /* Love rain */
+    .love-rain { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; z-index: 1000; }
+    .love-drop { position: absolute; font-size: 20px; color: #ff3366; animation: fall 2s linear infinite; }
+    @keyframes fall { 0% { transform: translateY(-50px) rotate(0deg); opacity: 0; } 50% { opacity: 1; } 100% { transform: translateY(100vh) rotate(360deg); opacity: 0; } }
+
+    /* Photo-heart burst */
+    .photo-heart {
+      position: absolute;
+      font-size: 20px;
+      animation: burst 1s ease-out forwards;
+      pointer-events: none;
+      z-index: 2000;
+    }
+    @keyframes burst {
+      0% { transform: scale(0.5) translate(0,0); opacity: 1; }
+      100% { transform: scale(1.2) translate(var(--x), var(--y)); opacity: 0; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Your saved music -->
+  <audio id="loveSong" src="c:\Users\HP\OneDrive\ドキュメント\nadhif-basalamah-kota-ini-tak-sama-tanpamu.m4a" loop></audio> <!-- Put your music file here in the same folder -->
+
+  <!-- Splash first page -->
+  <div id="splash">
+    <h1>This is special for you 💖</h1>
+    <img id="photo" src="c:\Users\HP\OneDrive\Pictures\photo_2026-01-01_17-46-11.jpg" alt="Photo of Us"> <!-- Put your photo here in the same folder -->
+    <button class="btn" onclick="playSongAndShowPage()">Click here first 🎵</button>
+
+    <!-- Cute sparkles -->
+    <div class="sparkle" style="left:20%; top:80%;">💖</div>
+    <div class="sparkle" style="left:50%; top:90%;">💖</div>
+    <div class="sparkle" style="left:70%; top:75%;">💖</div>
+    <div class="sparkle" style="left:30%; top:60%;">💖</div>
+  </div>
+
+  <!-- Love rain -->
+  <div class="love-rain" id="loveRain"></div>
+
+  <!-- Main content -->
+  <header class="hidden" id="mainContent">
+    <h1>Happy Birthday My Man! <span class="heart">❤️</span></h1>
+  </header>
+
+  <div class="poem-section hidden" id="poemSection">
+    <p>
+From the bottom of my heart, I love you,
+Not in a simple, passing way,
+But in a love that grows in silence,
+That stays, no matter what comes our way.
+
+I love you in the quiet moments,
+When words are too small to say.
+In late-night thoughts and whispered prayers,
+In every dream that dares to stay.
+
+You are my calm in every storm,
+My steady ground when I feel weak.
+When the world feels loud and heavy,
+Your arms are all the peace I seek.
+
+I love the way you see my soul,
+Even the parts I try to hide.
+You hold my heart with gentle care,
+And teach it how to feel alive.
+
+With you, love feels warm and safe,
+A place where my fears can rest.
+You turn my worries into hope,
+And my tired heart into its best.
+
+So on this night, your special night,
+I give you all that I am—
+My heart, my love, my every promise,
+My forever, in your hands.
+
+Happy Birthday, my love 🤍
+From the bottom of my heart, always and forever.
+    </p>
+  </div>
+
+  <div id="hearts"></div>
+
+  <script>
+    const loveSong = document.getElementById('loveSong');
+    const photo = document.getElementById('photo');
+    const heartsContainer = document.getElementById('hearts');
+    const rainContainer = document.getElementById('loveRain');
+
+    function playSongAndShowPage() {
+      loveSong.play().catch(() => {
+        alert("Please click the play button on the audio player if the song doesn't start automatically.");
+      });
+
+      document.getElementById('splash').style.display = 'none';
+      document.getElementById('mainContent').classList.remove('hidden');
+      document.getElementById('poemSection').classList.remove('hidden');
+
+      createPhotoHearts();
+    }
+
+    // Floating hearts
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('floating-heart');
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.fontSize = 20 + Math.random() * 40 + 'px';
+      heart.style.animationDuration = 4 + Math.random() * 4 + 's';
+      heart.textContent = '❤️';
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 8000);
+    }
+    setInterval(createHeart, 300);
+
+    // Love rain
+    function createLoveDrop() {
+      const drop = document.createElement('div');
+      drop.classList.add('love-drop');
+      drop.style.left = Math.random() * window.innerWidth + 'px';
+      drop.style.fontSize = 10 + Math.random() * 20 + 'px';
+      drop.textContent = '💖';
+      drop.style.animationDuration = 1 + Math.random() * 2 + 's';
+      rainContainer.appendChild(drop);
+      setTimeout(() => drop.remove(), 3000);
+    }
+    setInterval(createLoveDrop, 50);
+
+    // Hearts burst from photo
+    function createPhotoHearts() {
+      for(let i=0;i<20;i++){
+        const heart = document.createElement('div');
+        heart.classList.add('photo-heart');
+        const x = (Math.random() - 0.5) * 200 + "px";
+        const y = (Math.random() - 0.5) * 200 + "px";
+        heart.style.setProperty('--x', x);
+        heart.style.setProperty('--y', y);
+        heart.style.left = photo.offsetLeft + photo.width/2 + "px";
+        heart.style.top = photo.offsetTop + photo.height/2 + "px";
+        heart.textContent = '💖';
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),1000);
+      }
+    }
+
+  </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
